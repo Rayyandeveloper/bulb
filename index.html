@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            background-color: #222;
+            color: antiquewhite;
+            /* width: 100%; */
+            margin: 0%;
+            padding: 0%;
+        }
+        .content{
+            display: flex;
+            flex-direction: column;
+            /* align-items: center; */
+            /* justify-content: center; */
+            margin: auto;
+            /* border: 1px solid wheat; */
+            height: 70vh;
+            width: 15%;
+            padding: 5% 10%;
+            position: absolute;
+            top: 0%;
+            left: 33%;
+        }
+        h1{
+            margin: auto;
+            margin-bottom: 25%;
+            font-size: 270%;
+        }
+        img{
+            height: 100%;
+            width: 100%;
+        }
+        /* #onBlub{
+            box-shadow: 0px 0px 100px 1px #ceee2f ;
+        } */
+        #on{
+            margin: 10% 27%;
+            padding: 8% 18%;
+            border-radius: 25px;
+            border: none;
+            background-color: rgb(233, 39, 39);
+            color: aliceblue;
+        }        
+        #off{
+            margin: 10% 27%;
+            padding: 8% 16%;
+            border-radius: 25px;
+            border: none;
+            background-color: rgb(175, 28, 28);
+            color: aliceblue;
+            display: none;
+        }
+        #body{
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            /* background-color: rgb(8, 12, 235); */
+            /* background: linear-gradient(to bottom, #e6d416, #beb985); */
+            background: radial-gradient(circle, #f1edc8 10%, #222 40%);
+            display: none;
+            /* overflow: hidden;
+            overflow-y: hidden; */
+        }
+    </style>
+</head>
+<body>
+    <div id="body">
+
+    </div>
+    <div class="content">
+        <h1>Light Bulb</h1>
+        <div id="bulb">
+            <!-- <img src="img/off.png" alt=""> -->
+            <img src="https://www.w3schools.com/js/pic_bulboff.gif" alt="">
+    </div>
+
+    <!-- <button id="btn" ondblclick="Off()" onclick="On()">On/Off</button> -->
+
+    <div class="btns">
+        <button id="on" onclick="on()">ON</button>
+        <button id="off" onclick="off()">OFF</button>
+    </div>
+    </div>
+
+    <script>
+        let onBtn = document.getElementById('on');
+        let offBtn = document.getElementById('off');
+        let body = document.getElementById('body')
+        function on(){
+            console.log('On');  
+            onBtn.style.display = "none"
+            offBtn.style.display = "block"
+            let bulb = document.getElementById('bulb')
+               bulb.innerHTML = `
+                <img id="onBlub" src="https://www.w3schools.com/js/pic_bulbon.gif" alt="">
+               `
+            // body.style.background = "radial-gradient(circle, #fffde7 0%, #fff9c4 40%, #222 100%)";
+            body.style.display = "block"
+        }
+        function off(){
+            console.log('Off');  
+            onBtn.style.display = "block"
+            offBtn.style.display = "none" 
+            let bulb = document.getElementById('bulb')
+               bulb.innerHTML = `
+                      <img src="https://www.w3schools.com/js/pic_bulboff.gif" alt="">
+               ` 
+               body.style.display = "none"               
+        }
+        
+        // body.style.background = "linear-gradient(to bottom, #fffde7, #fff9c4)";
+        // body.style.background = "linear-gradient(to bottom, #fffde7, #fff9c4)";
+    </script>
+</body>
+</html>
